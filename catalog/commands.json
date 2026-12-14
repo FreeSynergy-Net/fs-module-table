@@ -14,7 +14,7 @@
   ],
   "commands": [
     {
-      "capability": "record.list",
+      "capability": "table.record.list",
       "object": "Record",
       "activity": "Read",
       "call": "FormSource.invoke",
@@ -55,7 +55,7 @@
       }
     },
     {
-      "capability": "record.get",
+      "capability": "table.record.get",
       "object": "Record",
       "activity": "Read",
       "call": "FormSource.invoke",
@@ -93,7 +93,7 @@
       }
     },
     {
-      "capability": "record.add",
+      "capability": "table.record.add",
       "object": "Record",
       "activity": "Create",
       "call": "FormSource.invoke",
@@ -126,7 +126,7 @@
       }
     },
     {
-      "capability": "record.edit",
+      "capability": "table.record.edit",
       "object": "Record",
       "activity": "Update",
       "call": "FormSource.invoke",
@@ -180,7 +180,7 @@
       }
     },
     {
-      "capability": "record.delete",
+      "capability": "table.record.delete",
       "object": "Record",
       "activity": "Delete",
       "call": "FormSource.invoke",
@@ -219,7 +219,7 @@
       }
     },
     {
-      "capability": "kind.list",
+      "capability": "table.kind.list",
       "object": "Kind",
       "activity": "Read",
       "call": "FormSource.invoke",
@@ -235,7 +235,7 @@
       }
     },
     {
-      "capability": "kind.get",
+      "capability": "table.kind.get",
       "object": "Kind",
       "activity": "Read",
       "call": "FormSource.invoke",

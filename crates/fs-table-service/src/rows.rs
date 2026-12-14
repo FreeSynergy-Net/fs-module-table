@@ -2,8 +2,8 @@
 //!
 //! Pattern: Adapter (Projection) - the record of the port as a `RecordView`: `label` (what names the row: the first column, else the
 //! id), `field.<name>` per column of the kind in the order written, `updated`; the revision as the token of the contract, and what the
-//! module offers on the record (`record.edit`, `record.delete`). The value is the canonical text; the columns and their types come
-//! from the kind (`kind.get`), so no cell guesses.
+//! module offers on the record (`table.record.edit`, `table.record.delete`). The value is the canonical text; the columns and their types come
+//! from the kind (`table.kind.get`), so no cell guesses.
 
 use fs_kernel_interfaces::module::{RecordView, Value};
 use fs_kernel_types::CheckedName as _;

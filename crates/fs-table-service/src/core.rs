@@ -1,5 +1,5 @@
-//! The table module as a `ModuleCore` for `fs_rpc::Guarded`: the forms `rows` and `single-record`, and the commands `record.list`,
-//! `record.get`, `record.add`, `record.edit`, `record.delete`, `kind.list`, `kind.get`, and nothing else.
+//! The table module as a `ModuleCore` for `fs_rpc::Guarded`: the forms `rows` and `single-record`, and the commands `table.record.list`,
+//! `table.record.get`, `table.record.add`, `table.record.edit`, `table.record.delete`, `table.kind.list`, `table.kind.get`, and nothing else.
 //!
 //! Pattern: Adapter - binds `FormSource` (`page`, `invoke`) to the port `RecordPort` (generic, so the memory store runs the very same
 //! core and the object-model store can stand in its place). The order check -> change -> report stands once in `Guarded<TableCore>`.
@@ -22,8 +22,8 @@ use fs_table_module::RecordPort;
 use crate::catalog::COMMANDS;
 use crate::forms::{
     COMMAND_KIND_GET, COMMAND_KIND_LIST, COMMAND_RECORD_ADD, COMMAND_RECORD_DELETE,
-    COMMAND_RECORD_EDIT, COMMAND_RECORD_GET, COMMAND_RECORD_LIST, LEVEL, PROVIDER,
-    Served, refuse, served,
+    COMMAND_RECORD_EDIT, COMMAND_RECORD_GET, COMMAND_RECORD_LIST, LEVEL, PROVIDER, Served, refuse,
+    served,
 };
 use crate::kinds::KindSet;
 use crate::limits::Limits;

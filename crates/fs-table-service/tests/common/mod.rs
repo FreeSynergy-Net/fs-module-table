@@ -26,7 +26,10 @@ pub async fn serve(
 ) -> (std::path::PathBuf, oneshot::Sender<()>) {
     let sample = Sample::standard().unwrap();
     let records = MemoryRecords::new();
-    sample.seed(&records, Utc::from_millis(1_000)).await.unwrap();
+    sample
+        .seed(&records, Utc::from_millis(1_000))
+        .await
+        .unwrap();
     let core = TableCore::new(
         records,
         sample.kinds().clone(),

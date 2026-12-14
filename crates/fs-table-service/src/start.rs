@@ -28,7 +28,7 @@ impl ModuleService for TableModule {
 
     fn about(&self) -> About {
         About(
-            "Serves the form source of the module table (forms rows, single-record; commands record.list, record.get, record.add, record.edit, record.delete, kind.list, kind.get); the actor is the connection.",
+            "Serves the form source of the module table (forms rows, single-record; commands table.record.list, table.record.get, table.record.add, table.record.edit, table.record.delete, table.kind.list, table.kind.get); the actor is the connection.",
         )
     }
 }

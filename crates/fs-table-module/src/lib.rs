@@ -29,7 +29,10 @@ pub use field_value::FieldValue;
 pub use kind::RecordKind;
 pub use kind_problem::KindProblem;
 pub use memory::MemoryRecords;
-pub use names::TableCommands;
+pub use names::{
+    KEY_KIND_GET, KEY_KIND_LIST, KEY_RECORD_ADD, KEY_RECORD_DELETE, KEY_RECORD_EDIT,
+    KEY_RECORD_GET, KEY_RECORD_LIST, TableCommands,
+};
 pub use port::{OneField, PageRequest, RecordPage, RecordPort};
 pub use problem::StoreProblem;
 pub use raw_kind::{RawField, RawKind};

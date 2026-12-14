@@ -13,8 +13,8 @@ use fs_rpc::{Ports, Start};
 use fs_table_module::{MemoryRecords, RecordPort};
 
 use crate::core::TableCore;
-use crate::limits::Limits;
 use crate::kinds::KindSet;
+use crate::limits::Limits;
 use crate::sample::Sample;
 use crate::service::TableService;
 

@@ -1,7 +1,7 @@
 //! `fs-table-service`: the module table as a service (one process per person) over fs-rpc. It serves the form source of the
 //! module `table` as `Guarded<TableCore<P>>` (rights: the owner only): the forms `rows@1.0.0` (the records of one kind, or the kinds)
-//! and `single-record@1.2.0` (one record) and the commands `record.list`, `record.get`, `record.add`, `record.edit`,
-//! `record.delete`, `kind.list` and `kind.get`. The records are the port `RecordPort` of `fs-table-module`, here its memory store
+//! and `single-record@1.2.0` (one record) and the commands `table.record.list`, `table.record.get`, `table.record.add`, `table.record.edit`,
+//! `table.record.delete`, `table.kind.list` and `table.kind.get`. The records are the port `RecordPort` of `fs-table-module`, here its memory store
 //! seeded with the sample data of `catalog/`; the store over the object model comes behind the same port.
 //!
 //! Nobody names the actor: the connection only decides who may call, the owner is the person "me" of the module person (the service

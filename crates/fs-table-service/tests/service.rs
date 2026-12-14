@@ -36,20 +36,23 @@ async fn the_sample_table_shows_ten_books_with_their_columns() {
         let list = page_with(s, ROWS, "Books", "", 0).await.unwrap();
         assert_eq!(list.total, Some(10));
         assert_eq!(list.rows.len(), 10);
-        assert_eq!(list.may, ["record.add"]);
+        assert_eq!(list.may, ["table.record.add"]);
         let first = &list.rows[0];
         assert_eq!(first.0, "Books/record-1");
         assert_eq!(field(first, "label"), "Pride and Prejudice");
         assert_eq!(field(first, "field.title"), "Pride and Prejudice");
         assert_eq!(field(first, "field.pages"), "432");
-        assert_eq!(first.1, ["record.edit", "record.delete"]);
+        assert_eq!(first.1, ["table.record.edit", "table.record.delete"]);
         assert_eq!(first.3, "1");
         let kinds = page_with(s, ROWS, "kinds", "", 0).await.unwrap();
         assert_eq!(kinds.total, Some(1));
         assert_eq!(field(&kinds.rows[0], "field.pages"), "integer");
-        let one = invoke(s, "kind.get", "", &[("kind", "Books")], "").await;
-        assert_eq!((one.text.as_str(), one.record.as_str()), ("kind-found", "Books"));
-        let none = invoke(s, "kind.get", "", &[("kind", "Films")], "").await;
+        let one = invoke(s, "table.kind.get", "", &[("kind", "Books")], "").await;
+        assert_eq!(
+            (one.text.as_str(), one.record.as_str()),
+            ("kind-found", "Books")
+        );
+        let none = invoke(s, "table.kind.get", "", &[("kind", "Films")], "").await;
         assert_eq!(none.kind, "form-source-unknown-kind");
     });
 }
@@ -58,15 +61,15 @@ async fn the_sample_table_shows_ten_books_with_their_columns() {
 async fn a_cell_edit_saves_with_the_revision_and_a_stale_one_is_a_conflict() {
     connected!(s, {
         let args = [("kind", "Books"), ("field", "pages"), ("value", "433")];
-        let edited = invoke(s, "record.edit", "Books/record-1", &args, "1").await;
+        let edited = invoke(s, "table.record.edit", "Books/record-1", &args, "1").await;
         assert!(!edited.failed, "{edited:?}");
         assert_eq!(edited.text, "record-edited");
         let open = page_with(s, RECORD, "Books/record-1", "", 0).await.unwrap();
         assert_eq!(field(&open.rows[0], "field.pages"), "433");
         assert_eq!(open.rows[0].3, "2");
-        let stale = invoke(s, "record.edit", "Books/record-1", &args, "1").await;
+        let stale = invoke(s, "table.record.edit", "Books/record-1", &args, "1").await;
         assert_eq!(stale.kind, "form-source-conflict");
-        let none = invoke(s, "record.edit", "Books/record-1", &args, "").await;
+        let none = invoke(s, "table.record.edit", "Books/record-1", &args, "").await;
         assert!(none.failed, "{none:?}");
     });
 }
@@ -76,7 +79,7 @@ async fn a_value_the_kind_does_not_admit_is_refused_on_its_field() {
     connected!(s, {
         let bad = invoke(
             s,
-            "record.edit",
+            "table.record.edit",
             "Books/record-1",
             &[("field", "pages"), ("value", "many"), ("kind", "Books")],
             "1",
@@ -90,7 +93,7 @@ async fn a_value_the_kind_does_not_admit_is_refused_on_its_field() {
         // clearing the required title is refused too; nothing was changed
         let clear = invoke(
             s,
-            "record.edit",
+            "table.record.edit",
             "Books/record-1",
             &[("field", "title"), ("value", " ")],
             "1",
@@ -107,7 +110,7 @@ async fn a_row_is_added_and_deleted_and_the_findings_name_every_field() {
     connected!(s, {
         let refused = invoke(
             s,
-            "record.add",
+            "table.record.add",
             "",
             &[("kind", "Books"), ("value.pages", "x")],
             "",
@@ -115,14 +118,24 @@ async fn a_row_is_added_and_deleted_and_the_findings_name_every_field() {
         .await;
         let found = FieldFinding::read(&refused.detail);
         let fields: Vec<&str> = found.iter().map(FieldFinding::field).collect();
-        assert!(fields.contains(&"title") && fields.contains(&"pages"), "{refused:?}");
-        assert_eq!(page_with(s, ROWS, "Books", "", 0).await.unwrap().total, Some(10));
+        assert!(
+            fields.contains(&"title") && fields.contains(&"pages"),
+            "{refused:?}"
+        );
+        assert_eq!(
+            page_with(s, ROWS, "Books", "", 0).await.unwrap().total,
+            Some(10)
+        );
 
         let made = invoke(
             s,
-            "record.add",
+            "table.record.add",
             "",
-            &[("kind", "Books"), ("value.title", " Emma "), ("value.pages", "474")],
+            &[
+                ("kind", "Books"),
+                ("value.title", " Emma "),
+                ("value.pages", "474"),
+            ],
             "",
         )
         .await;
@@ -130,10 +143,13 @@ async fn a_row_is_added_and_deleted_and_the_findings_name_every_field() {
         assert_eq!(made.record, "Books/record-11");
         let list = page_with(s, ROWS, "Books", "", 0).await.unwrap();
         assert_eq!(list.total, Some(11));
-        let gone = invoke(s, "record.delete", &made.record, &[], "1").await;
+        let gone = invoke(s, "table.record.delete", &made.record, &[], "1").await;
         assert!(!gone.failed, "{gone:?}");
-        assert_eq!(page_with(s, ROWS, "Books", "", 0).await.unwrap().total, Some(10));
-        let again = invoke(s, "record.get", &made.record, &[], "").await;
+        assert_eq!(
+            page_with(s, ROWS, "Books", "", 0).await.unwrap().total,
+            Some(10)
+        );
+        let again = invoke(s, "table.record.get", &made.record, &[], "").await;
         assert_eq!(again.kind, "form-source-unknown-record");
     });
 }
@@ -146,7 +162,14 @@ async fn the_list_is_paged_by_the_cursor() {
         assert_eq!(first.next, "4");
         let last = page_with(s, ROWS, "Books", "8", 4).await.unwrap();
         assert_eq!((last.rows.len(), last.next.as_str()), (2, ""));
-        let count = invoke(s, "record.list", "", &[("kind", "Books"), ("limit", "4")], "").await;
+        let count = invoke(
+            s,
+            "table.record.list",
+            "",
+            &[("kind", "Books"), ("limit", "4")],
+            "",
+        )
+        .await;
         assert_eq!(
             (count.text.as_str(), count.record.as_str()),
             ("record-list:4:more", "4")
@@ -165,7 +188,7 @@ async fn a_bot_is_refused_at_the_door() {
                 .unwrap();
             let made = invoke(
                 &c.client,
-                "record.add",
+                "table.record.add",
                 "",
                 &[("kind", "Books"), ("value.title", "X")],
                 "",

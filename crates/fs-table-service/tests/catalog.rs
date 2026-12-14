@@ -46,6 +46,7 @@ fn the_forms_are_forms_of_the_contract_and_map_their_required_channels() {
 fn ids(text: &str) -> BTreeSet<String> {
     text.lines()
         .filter(|l| !l.starts_with(['#', ' ', '\t']) && !l.trim().is_empty())
+        .filter(|l| !l.starts_with("table.refusal.")) // the refusal words are checked against `problems.toml` in `problems.rs`
         .filter_map(|l| l.split_once(" = "))
         .inspect(|(id, word)| assert!(!word.trim().is_empty(), "empty text for {id}"))
         .map(|(id, _)| id.to_owned())
@@ -92,13 +93,13 @@ fn the_arguments_a_command_takes_are_the_parameters_of_the_file() {
             .map(|p| p["path"].as_str().unwrap().to_owned())
             .collect()
     };
-    assert_eq!(names("record.list"), ["kind", "cursor", "limit"]);
-    assert_eq!(names("record.get"), ["kind", "id"]);
-    assert_eq!(names("record.add"), ["kind", "value.<field>"]);
-    assert_eq!(names("record.edit"), ["kind", "id", "field", "value"]);
-    assert_eq!(names("record.delete"), ["kind", "id"]);
-    assert_eq!(names("kind.list"), Vec::<String>::new());
-    assert_eq!(names("kind.get"), ["kind"]);
+    assert_eq!(names("table.record.list"), ["kind", "cursor", "limit"]);
+    assert_eq!(names("table.record.get"), ["kind", "id"]);
+    assert_eq!(names("table.record.add"), ["kind", "value.<field>"]);
+    assert_eq!(names("table.record.edit"), ["kind", "id", "field", "value"]);
+    assert_eq!(names("table.record.delete"), ["kind", "id"]);
+    assert_eq!(names("table.kind.list"), Vec::<String>::new());
+    assert_eq!(names("table.kind.get"), ["kind"]);
     assert_eq!(commands().len(), 7);
 }
 
@@ -108,7 +109,11 @@ fn the_sample_is_books_with_ten_records_and_no_weight() {
     assert_eq!(sample.len(), 10);
     assert_eq!(sample.kinds().len(), 1);
     let books = sample.kinds().iter().next().unwrap();
-    let columns: Vec<&str> = books.columns().iter().map(fs_table_module::FieldName::as_str).collect();
+    let columns: Vec<&str> = books
+        .columns()
+        .iter()
+        .map(fs_table_module::FieldName::as_str)
+        .collect();
     assert_eq!(columns, ["title", "pages"]);
 }
 

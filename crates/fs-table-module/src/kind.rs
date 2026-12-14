@@ -38,7 +38,11 @@ impl RecordKind {
         if BaseKinds.kind(&name).is_some() {
             return Err(KindProblem::SystemName(name));
         }
-        if !raw.extends.iter().all(|p| *p == KindName::object().as_str()) || raw.extends.len() > 1
+        if !raw
+            .extends
+            .iter()
+            .all(|p| *p == KindName::object().as_str())
+            || raw.extends.len() > 1
         {
             return Err(KindProblem::ExtendsOther);
         }

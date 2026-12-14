@@ -106,7 +106,10 @@ async fn add_edit_delete_and_the_changes_feed() {
         .expect("edited");
     assert_eq!(edited.revision, Revision(2));
     let pages = &edited.values[&name("pages")][0];
-    assert_eq!((pages.canonical(), pages.basic()), ("700", BasicType::Integer));
+    assert_eq!(
+        (pages.canonical(), pages.basic()),
+        ("700", BasicType::Integer)
+    );
     let page = store
         .list(kind.name(), PageRequest { skip: 0, take: 10 })
         .await

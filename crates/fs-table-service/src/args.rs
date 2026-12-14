@@ -12,15 +12,15 @@ use fs_table_module::RecordId;
 
 use crate::forms::refuse;
 
-/// The arguments `record.list` takes.
+/// The arguments `table.record.list` takes.
 pub(crate) const LIST_ARGS: [&str; 3] = ["kind", "cursor", "limit"];
-/// The arguments `record.get` and `record.delete` take.
+/// The arguments `table.record.get` and `table.record.delete` take.
 pub(crate) const TARGET_ARGS: [&str; 2] = ["kind", "id"];
-/// The arguments `record.edit` takes.
+/// The arguments `table.record.edit` takes.
 pub(crate) const EDIT_ARGS: [&str; 4] = ["kind", "id", "field", "value"];
-/// The arguments `kind.get` takes.
+/// The arguments `table.kind.get` takes.
 pub(crate) const KIND_ARGS: [&str; 1] = ["kind"];
-/// The path in front of the name of a field in the arguments of `record.add`.
+/// The path in front of the name of a field in the arguments of `table.record.add`.
 pub(crate) const VALUE_PREFIX: &str = "value.";
 
 pub(crate) fn bad(field: &str, why: impl std::fmt::Display) -> Refusal {
@@ -47,7 +47,7 @@ pub(crate) fn collect(
     Ok(got)
 }
 
-/// The arguments of `record.add`: `kind` and one `value.<field>` per field typed.
+/// The arguments of `table.record.add`: `kind` and one `value.<field>` per field typed.
 pub(crate) struct AddArgs {
     /// The kind, as written.
     pub kind: String,
@@ -93,7 +93,11 @@ pub(crate) fn target(
     kind: Option<&String>,
     id: Option<&String>,
 ) -> Result<Target, Refusal> {
-    let given = |t: Option<&str>| t.map(str::trim).filter(|t| !t.is_empty()).map(str::to_owned);
+    let given = |t: Option<&str>| {
+        t.map(str::trim)
+            .filter(|t| !t.is_empty())
+            .map(str::to_owned)
+    };
     let from_record = given(c.record.as_deref()).map(|r| match r.split_once('/') {
         Some((k, i)) => (Some(k.to_owned()), i.to_owned()),
         None => (None, r),

@@ -1,4 +1,4 @@
-//! The seven commands of the module: `record.list`, `record.get`, `record.add`, `record.edit`, `record.delete`, `kind.list`, `kind.get`.
+//! The seven commands of the module: `table.record.list`, `table.record.get`, `table.record.add`, `table.record.edit`, `table.record.delete`, `table.kind.list`, `table.kind.get`.
 //!
 //! Pattern: Command (one method per command over the port `RecordPort`) - the text values of the wire checked into the values of the
 //! module once (`RawValue`, `FieldName`, `RecordId`), a failure of the port as a `Refusal`. The kind TELLS whether a value is admitted
@@ -178,7 +178,10 @@ impl<P: RecordPort + 'static> TableCore<P> {
             .delete(kind.name(), &to.id, expect, at)
             .await
             .map_err(|e| refusal_of(&e))?;
-        Ok(done(&format!("{}/{}", kind.name(), to.id), "record-deleted"))
+        Ok(done(
+            &format!("{}/{}", kind.name(), to.id),
+            "record-deleted",
+        ))
     }
 
     pub(crate) fn kind_list(&self, c: &Invocation) -> Result<Applied, Refusal> {
