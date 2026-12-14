@@ -28,7 +28,7 @@ impl RowRights {
         }
     }
 
-    /// May not read the record at all: it does not exist for her.
+    /// May not read the record at all: it does not exist for the asking person.
     #[must_use]
     pub fn unreadable() -> Self {
         Self {
@@ -51,13 +51,13 @@ impl RowRights {
         self
     }
 
-    /// Whether she may read the record.
+    /// Whether the asking person may read the record.
     #[must_use]
     pub fn is_readable(&self) -> bool {
         self.readable
     }
 
-    /// The fields she may not read.
+    /// The fields the asking person may not read.
     #[must_use]
     pub fn hidden(&self) -> &[String] {
         &self.hidden
@@ -69,7 +69,7 @@ impl RowRights {
         self.lock.as_ref()
     }
 
-    /// The record commands she has the right to.
+    /// The record commands the asking person has the right to.
     #[must_use]
     pub fn may(&self) -> &[String] {
         &self.may
@@ -78,10 +78,10 @@ impl RowRights {
 
 /// Tells what the asking person may do.
 pub trait RecordAccess: Send + Sync {
-    /// Her rights over `record`.
+    /// The rights of the asking person over `record`.
     fn over(&self, kind: &RecordKind, record: &Record) -> RowRights;
 
-    /// The commands of the kind as a whole (adding a record ...) she has the right to.
+    /// The commands of the kind as a whole (adding a record ...) the asking person has the right to.
     fn over_kind(&self, kind: &RecordKind) -> Vec<String>;
 }
 
