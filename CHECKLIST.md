@@ -1,7 +1,12 @@
 # Checklist: fs-module-table
 
 - [ ] T1-a done in the crate: command keys, `RecordKind`, `FieldValue`, the port `RecordPort` and the memory store. Next: the store over the object model (fs-objects v5; TB-0 says whether run-time kinds fit), commands as handlers behind the door, the module contract (`ModuleRead` page/get/changes, `ModuleCore`) on the 0.7.0 names.
-- [ ] T1-b: the service, `catalog/` files (commands, forms), release workflow and packaging as a module.
+- [x] (14.12.2026) T1-b: the service `fs-table-service` (ModuleRead/ModuleCore, record.list/get/add/edit/delete, kind.list/get, rows and single-record forms, per-field refusals, `catalog/` commands, forms, defaults and sample data, texts en/de, memory store behind `RecordPort`); still open: release workflow and packaging as a module.
+- [ ] Release workflow and packaging as a module (`metainfo.xml`, `.fs-rules.toml`, `catalog/types.bin`).
+- [ ] `fs_kernel_types_records::Records` (find/get/shape/groups/changes + conformance suite): needs a query engine (filter, sort, group, search, per-person rights, locks, hidden fields) and a fixture for the suite's situations; not in T1-b. Next: decide between a generic adapter over the fs-records `MemoryRecords` double and the object store.
+- [ ] Kinds are held in memory (`KindSet`, from the sample data): kind storage over the object model waits for the TB-0 decision.
+- [ ] Handler objects instead of the `match` over the seven command keys in `apply` (as the document module's open card).
+- [ ] Per-field refusal is the detail `field=code;...` of `invalid` (422) (`FieldFinding`); a typed wire field for it needs the contract.
 - [ ] Kind names live in the namespace of their owner: the store (not this crate yet) prefixes or scopes the name by owner; N2 of the cut (a person's "Book" never merges with a later system kind).
 - [ ] Kit rows: the module kit plus the `fs-records` conformance suite plus rows for the refusals (system kind name, `extends` only `Object`, `check_record` per field).
 - [ ] Limits (fields per kind, records per page, text length) come from the settings profile of the module as data; none is in this crate.

@@ -1,0 +1,9 @@
+# The defaults of the module as data (CLAUDE.md 7a.10). A settings profile of the module replaces them; no number stands in code.
+[page]
+# How many records a page holds when the caller names none, and the most.
+default = 100
+max = 500
+
+[text]
+# The longest text typed for one value, in characters.
+value_chars = 4096

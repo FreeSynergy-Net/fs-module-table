@@ -11,6 +11,7 @@ use fs_kernel_types::{
     KindSheet, PublishedKinds as _, RecordIssue, RecordProblem, TypeDescription, TypeRegistry,
 };
 
+use crate::label_word::label_word;
 use crate::{FieldName, FieldValue, KindProblem, RawKind, RawValue, RecordDraft};
 
 /// The program that owns the descriptions of person-defined kinds.
@@ -23,18 +24,7 @@ const STANDARD: &str = "FreeSynergy kind description";
 pub struct RecordKind {
     name: KindName,
     description: TypeDescription,
-}
-
-fn label_word(text: &str) -> String {
-    text.chars()
-        .map(|c| {
-            if c.is_ascii_alphanumeric() {
-                c.to_ascii_lowercase()
-            } else {
-                '-'
-            }
-        })
-        .collect()
+    columns: Vec<FieldName>,
 }
 
 impl RecordKind {
@@ -62,6 +52,7 @@ impl RecordKind {
             &format!("kind.{}", label_word(name.as_str())),
         );
         let mut seen = BTreeSet::new();
+        let mut columns = Vec::new();
         for (index, field) in raw.fields.iter().enumerate() {
             let field_name = FieldName::parse(&field.name)
                 .map_err(|why| KindProblem::BadFieldName { index, why })?;
@@ -82,6 +73,7 @@ impl RecordKind {
                 );
             }
             own = own.field(d);
+            columns.push(field_name);
         }
         let sheet = KindSheet::new(own)
             .map_err(KindProblem::Description)?
@@ -94,13 +86,23 @@ impl RecordKind {
             .get(name.as_str())
             .cloned()
             .ok_or(KindProblem::NoFields)?;
-        Ok(Self { name, description })
+        Ok(Self {
+            name,
+            description,
+            columns,
+        })
     }
 
     /// The name of the kind.
     #[must_use]
     pub fn name(&self) -> &KindName {
         &self.name
+    }
+
+    /// The fields the person declared, in the order written (the columns of the table; the fields every object has are not among them).
+    #[must_use]
+    pub fn columns(&self) -> &[FieldName] {
+        &self.columns
     }
 
     /// The resolved description (what a table component shows its columns from).

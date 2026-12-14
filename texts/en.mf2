@@ -1,0 +1,24 @@
+# Words of the table module (Unicode MessageFormat 2). One entry per label of catalog/commands.json.
+# Source of truth; `fs-release pack-texts` packs it.
+table = Table
+table.cmd.record-list = List records
+table.cmd.record-get = Open record
+table.cmd.record-add = New record
+table.cmd.record-edit = Change a value
+table.cmd.record-delete = Delete record
+table.cmd.kind-list = List kinds
+table.cmd.kind-get = Open kind
+table.param.kind = Kind
+table.param.id = Record
+table.param.cursor = Next page
+table.param.limit = How many
+table.param.value = Value
+table.param.field = Field
+table.param.cell = New value
+table.hint.kind = The name of the kind the records are of
+table.hint.id = The id of the record
+table.hint.cursor = The cursor the page before gave
+table.hint.limit = At most this many records on the page
+table.hint.add-value = One value of the new record, as typed; one argument per field, named value.<field>
+table.hint.field = The field to change
+table.hint.cell = The new value as typed; empty clears an optional field

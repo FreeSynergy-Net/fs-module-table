@@ -13,6 +13,7 @@ mod field_name;
 mod field_value;
 mod kind;
 mod kind_problem;
+mod label_word;
 mod memory;
 mod names;
 mod port;

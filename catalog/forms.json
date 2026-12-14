@@ -1,0 +1,26 @@
+[
+  {
+    "name": "rows",
+    "version": "1.0.0",
+    "type": "Record",
+    "map": {
+      "items": "Record",
+      "label": "label"
+    },
+    "fields": {
+      "label": "text"
+    }
+  },
+  {
+    "name": "single-record",
+    "version": "1.2.0",
+    "type": "Record",
+    "map": {
+      "item": "Record",
+      "label": "label"
+    },
+    "fields": {
+      "label": "text"
+    }
+  }
+]

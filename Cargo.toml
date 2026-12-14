@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/fs-table-module"]
+members = ["crates/fs-table-module", "crates/fs-table-service"]
 
 [workspace.package]
 version = "0.0.1"

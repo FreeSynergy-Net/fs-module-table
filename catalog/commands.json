@@ -1,0 +1,263 @@
+{
+  "module": "table",
+  "version": "0.0.1",
+  "contract": "table",
+  "contract_version": "0.1.0",
+  "scope": "own-contract",
+  "form_source_level": 1,
+  "requires": [
+    {
+      "module": "person",
+      "required": true,
+      "at_least": "0.7.0"
+    }
+  ],
+  "commands": [
+    {
+      "capability": "record.list",
+      "object": "Record",
+      "activity": "Read",
+      "call": "FormSource.invoke",
+      "label": "table.cmd.record-list",
+      "access": "read",
+      "params": [
+        {
+          "path": "kind",
+          "type": "text",
+          "label": "table.param.kind",
+          "hint": "table.hint.kind",
+          "order": 1,
+          "required": true
+        },
+        {
+          "path": "cursor",
+          "type": "text",
+          "label": "table.param.cursor",
+          "hint": "table.hint.cursor",
+          "order": 2
+        },
+        {
+          "path": "limit",
+          "type": "number",
+          "label": "table.param.limit",
+          "hint": "table.hint.limit",
+          "order": 3,
+          "min": 1,
+          "max": 500
+        }
+      ],
+      "help": {
+        "topic": "record-list",
+        "text": {
+          "en": "List the records of one kind, one page at a time, in the order they were made. Needs the kind; optional: cursor (the next page) and limit. The answer is record-list:<n> for the records of the page, with :more when another page follows, and the cursor in the record. The records themselves are the rows of the form rows with the kind as scope.",
+          "de": "Listet die Datensaetze einer Art seitenweise auf, in der Reihenfolge, in der sie angelegt wurden. Braucht die Art; wahlweise cursor (naechste Seite) und limit. Die Antwort ist record-list:<n> fuer die Datensaetze der Seite, mit :more, wenn eine weitere Seite folgt, und dem Cursor im Datensatz. Die Datensaetze selbst sind die Zeilen der Form rows mit der Art als Bereich."
+        }
+      }
+    },
+    {
+      "capability": "record.get",
+      "object": "Record",
+      "activity": "Read",
+      "call": "FormSource.invoke",
+      "label": "table.cmd.record-get",
+      "access": "read",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "kind",
+          "type": "text",
+          "label": "table.param.kind",
+          "hint": "table.hint.kind",
+          "order": 1,
+          "required": true
+        },
+        {
+          "path": "id",
+          "type": "text",
+          "label": "table.param.id",
+          "hint": "table.hint.id",
+          "order": 2
+        }
+      ],
+      "help": {
+        "topic": "record-get",
+        "text": {
+          "en": "Look up one record by its id (the record argument Kind/id, or kind and id). The answer is its record and the word record-found; the whole record is the form single-record with Kind/id as scope. An unknown id is refused with unknown-record.",
+          "de": "Sucht einen Datensatz ueber seine Id (das Argument record als Art/Id, oder kind und id). Die Antwort ist sein Datensatz und das Wort record-found; der ganze Datensatz ist die Form single-record mit Art/Id als Bereich. Eine unbekannte Id wird mit unknown-record abgelehnt."
+        }
+      }
+    },
+    {
+      "capability": "record.add",
+      "object": "Record",
+      "activity": "Create",
+      "call": "FormSource.invoke",
+      "label": "table.cmd.record-add",
+      "access": "write",
+      "params": [
+        {
+          "path": "kind",
+          "type": "text",
+          "label": "table.param.kind",
+          "hint": "table.hint.kind",
+          "order": 1,
+          "required": true
+        },
+        {
+          "path": "value.<field>",
+          "type": "text",
+          "label": "table.param.value",
+          "hint": "table.hint.add-value",
+          "order": 2,
+          "repeats": false
+        }
+      ],
+      "help": {
+        "topic": "record-add",
+        "text": {
+          "en": "Add a record of a kind. The values come as one argument value.<field> per field of the kind, as typed; each is checked by the description of the kind. If any value breaks it, nothing is stored and the answer is invalid (422) with one finding per field, written field=code and joined by semicolons. The answer is the id of the new record; it is at its first revision.",
+          "de": "Legt einen Datensatz einer Art an. Die Werte kommen als ein Argument value.<Feld> je Feld der Art, wie getippt; jeder wird von der Beschreibung der Art geprueft. Verletzt einer sie, wird nichts gespeichert und die Antwort ist invalid (422) mit einem Befund je Feld, geschrieben Feld=Code und durch Semikolon getrennt. Die Antwort ist die Id des neuen Datensatzes; er ist in seiner ersten Fassung."
+        }
+      }
+    },
+    {
+      "capability": "record.edit",
+      "object": "Record",
+      "activity": "Update",
+      "call": "FormSource.invoke",
+      "label": "table.cmd.record-edit",
+      "access": "write",
+      "expect": "required",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "kind",
+          "type": "text",
+          "label": "table.param.kind",
+          "hint": "table.hint.kind",
+          "order": 1,
+          "required": true
+        },
+        {
+          "path": "id",
+          "type": "text",
+          "label": "table.param.id",
+          "hint": "table.hint.id",
+          "order": 2
+        },
+        {
+          "path": "field",
+          "type": "text",
+          "label": "table.param.field",
+          "hint": "table.hint.field",
+          "order": 3,
+          "required": true
+        },
+        {
+          "path": "value",
+          "type": "text",
+          "label": "table.param.cell",
+          "hint": "table.hint.cell",
+          "order": 4
+        }
+      ],
+      "help": {
+        "topic": "record-edit",
+        "text": {
+          "en": "Change one field of a record. The revision the caller saw (the revision of the row or record that showed it) is required, carried in the expect slot of the call: if the record changed since, nothing is written and the call answers conflict (409). An empty value clears an optional field. A value that breaks the description is refused with invalid (422) and the finding of that field (field=code), to be shown on the cell.",
+          "de": "Aendert ein Feld eines Datensatzes. Die Fassung, die der Aufrufer sah (die revision der Zeile oder des Eintrags, der sie zeigte), ist Pflicht und steht im Feld expect des Aufrufs: hat sich der Datensatz seither geaendert, wird nichts geschrieben und der Aufruf antwortet conflict (409). Ein leerer Wert leert ein optionales Feld. Ein Wert, der die Beschreibung verletzt, wird mit invalid (422) und dem Befund dieses Feldes (Feld=Code) abgelehnt, zur Anzeige an der Zelle."
+        }
+      }
+    },
+    {
+      "capability": "record.delete",
+      "object": "Record",
+      "activity": "Delete",
+      "call": "FormSource.invoke",
+      "label": "table.cmd.record-delete",
+      "access": "write",
+      "expect": "required",
+      "one_of": [
+        [
+          "id",
+          "record"
+        ]
+      ],
+      "params": [
+        {
+          "path": "kind",
+          "type": "text",
+          "label": "table.param.kind",
+          "hint": "table.hint.kind",
+          "order": 1,
+          "required": true
+        },
+        {
+          "path": "id",
+          "type": "text",
+          "label": "table.param.id",
+          "hint": "table.hint.id",
+          "order": 2
+        }
+      ],
+      "help": {
+        "topic": "record-delete",
+        "text": {
+          "en": "Delete a record. The revision the caller saw is required in the expect slot of the call: if the record changed since, nothing is deleted and the call answers conflict (409).",
+          "de": "Loescht einen Datensatz. Die Fassung, die der Aufrufer sah, ist Pflicht im Feld expect des Aufrufs: hat sich der Datensatz seither geaendert, wird nichts geloescht und der Aufruf antwortet conflict (409)."
+        }
+      }
+    },
+    {
+      "capability": "kind.list",
+      "object": "Kind",
+      "activity": "Read",
+      "call": "FormSource.invoke",
+      "label": "table.cmd.kind-list",
+      "access": "read",
+      "params": [],
+      "help": {
+        "topic": "kind-list",
+        "text": {
+          "en": "List the kinds a person defined. The answer is kind-list:<n>. The kinds themselves are the rows of the form rows with the scope kinds.",
+          "de": "Listet die Arten auf, die eine Person festgelegt hat. Die Antwort ist kind-list:<n>. Die Arten selbst sind die Zeilen der Form rows mit dem Bereich kinds."
+        }
+      }
+    },
+    {
+      "capability": "kind.get",
+      "object": "Kind",
+      "activity": "Read",
+      "call": "FormSource.invoke",
+      "label": "table.cmd.kind-get",
+      "access": "read",
+      "params": [
+        {
+          "path": "kind",
+          "type": "text",
+          "label": "table.param.kind",
+          "hint": "table.hint.kind",
+          "order": 1,
+          "required": true
+        }
+      ],
+      "help": {
+        "topic": "kind-get",
+        "text": {
+          "en": "Look up one kind with its fields (name, basic type, required). The answer is the kind name and the word kind-found. An unknown kind is refused with unknown-kind.",
+          "de": "Sucht eine Art mit ihren Feldern (Name, Grundtyp, Pflicht). Die Antwort ist der Name der Art und das Wort kind-found. Eine unbekannte Art wird mit unknown-kind abgelehnt."
+        }
+      }
+    }
+  ]
+}

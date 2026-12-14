@@ -1,0 +1,76 @@
+# Sample data of the module (the kind "Books" and ten records), shipped as DATA for the first slice; import format TOML.
+# A weight (`measure`, dimension mass) is left out: the dimension registry is not shipped yet (checklist: dimension registry).
+
+[[kinds]]
+name = "Books"
+extends = []
+
+[[kinds.fields]]
+name = "title"
+basic = "text"
+required = true
+
+[[kinds.fields]]
+name = "pages"
+basic = "integer"
+required = false
+
+[[records]]
+kind = "Books"
+[records.values]
+title = "Pride and Prejudice"
+pages = "432"
+
+[[records]]
+kind = "Books"
+[records.values]
+title = "Moby-Dick"
+pages = "635"
+
+[[records]]
+kind = "Books"
+[records.values]
+title = "Frankenstein"
+pages = "280"
+
+[[records]]
+kind = "Books"
+[records.values]
+title = "Alice's Adventures in Wonderland"
+pages = "200"
+
+[[records]]
+kind = "Books"
+[records.values]
+title = "The Picture of Dorian Gray"
+pages = "254"
+
+[[records]]
+kind = "Books"
+[records.values]
+title = "Dracula"
+pages = "418"
+
+[[records]]
+kind = "Books"
+[records.values]
+title = "The Time Machine"
+pages = "118"
+
+[[records]]
+kind = "Books"
+[records.values]
+title = "Treasure Island"
+pages = "292"
+
+[[records]]
+kind = "Books"
+[records.values]
+title = "Great Expectations"
+pages = "505"
+
+[[records]]
+kind = "Books"
+[records.values]
+title = "The Adventures of Sherlock Holmes"
+pages = "307"

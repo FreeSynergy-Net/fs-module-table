@@ -1,0 +1,24 @@
+# Worte des Tabellen-Moduls (Unicode MessageFormat 2). Ein Eintrag je Beschriftung von catalog/commands.json.
+# Quelle der Wahrheit; `fs-release pack-texts` packt sie.
+table = Tabelle
+table.cmd.record-list = Datensaetze auflisten
+table.cmd.record-get = Datensatz oeffnen
+table.cmd.record-add = Neuer Datensatz
+table.cmd.record-edit = Wert aendern
+table.cmd.record-delete = Datensatz loeschen
+table.cmd.kind-list = Arten auflisten
+table.cmd.kind-get = Art oeffnen
+table.param.kind = Art
+table.param.id = Datensatz
+table.param.cursor = Naechste Seite
+table.param.limit = Wie viele
+table.param.value = Wert
+table.param.field = Feld
+table.param.cell = Neuer Wert
+table.hint.kind = Der Name der Art, von der die Datensaetze sind
+table.hint.id = Die Id des Datensatzes
+table.hint.cursor = Der Cursor, den die Seite davor gab
+table.hint.limit = Hoechstens so viele Datensaetze auf der Seite
+table.hint.add-value = Ein Wert des neuen Datensatzes, wie getippt; ein Argument je Feld, benannt value.<Feld>
+table.hint.field = Das Feld, das geaendert wird
+table.hint.cell = Der neue Wert, wie getippt; leer leert ein optionales Feld

@@ -1,0 +1,43 @@
+[package]
+name = "fs-table-service"
+description = "The table module as a service of FreeSynergy: one process per person, serving the form source of the module table (kinds a person defines, their records as rows and as one record, the commands on them)"
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+
+[lib]
+name = "fs_table_service"
+
+[[bin]]
+name = "fs-table-service"
+path = "src/main.rs"
+
+[dependencies]
+fs-table-module = { path = "../fs-table-module", version = "0.0.1", registry = "freesynergy" }
+# The contract of the module (renamed R-2: fs-interfaces -> fs-kernel-interfaces, fs-module -> fs-kernel-module).
+fs-kernel-interfaces = { version = "0.7.0", registry = "freesynergy" }
+fs-kernel-module = { version = "0.7.0", registry = "freesynergy" }
+# The door (`Guarded`), the owner-only rights and how every module service starts.
+fs-rpc = { version = "0.6.7", registry = "freesynergy" }
+fs-kernel-rights = { version = "0.6.0", registry = "freesynergy" }
+fs-kernel-service-shell = { version = "0.6.7", registry = "freesynergy" }
+# The owner is the person "me" of the module person, asked from its service and never made up.
+fs-person-service = { version = "0.7.0", registry = "freesynergy", default-features = false, features = ["client"] }
+fs-kernel-types = { version = "0.1.11", registry = "freesynergy" }
+capnp = "0.27"
+capnp-rpc = "0.27"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+tokio = { version = "1", features = ["rt"] }
+
+[dev-dependencies]
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "net", "sync", "macros"] }
+tempfile = "3"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
