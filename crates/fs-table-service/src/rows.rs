@@ -33,7 +33,7 @@ fn values_of(kind: &RecordKind, record: &Record) -> Vec<Value> {
     let label = kind
         .columns()
         .first()
-        .map(&text)
+        .map(text)
         .filter(|t| !t.is_empty())
         .map_or_else(|| record.id.to_string(), str::to_owned);
     let mut values = vec![Value::new("label", &label)];
