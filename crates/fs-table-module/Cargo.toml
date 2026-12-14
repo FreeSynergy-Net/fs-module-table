@@ -1,0 +1,23 @@
+[package]
+name = "fs-table-module"
+description = "The table module: kinds a person defines (RecordKind), their records and the commands on them, checked by the type description"
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+
+[lib]
+name = "fs_table_module"
+
+[dependencies]
+async-trait = "0.1"
+fs-kernel-types = { version = "0.1.11", registry = "freesynergy" }
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "macros"] }
