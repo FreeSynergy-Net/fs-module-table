@@ -13,6 +13,7 @@ use fs_rpc::{Ports, Start};
 use fs_table_module::{MemoryRecords, RecordPort};
 
 use crate::core::TableCore;
+use crate::dimensions::standard_rules;
 use crate::kinds::KindSet;
 use crate::limits::Limits;
 use crate::sample::Sample;
@@ -39,7 +40,7 @@ pub async fn build(start: &Start) -> io::Result<TableService<MemoryRecords>> {
         .ok_or_else(|| io::Error::new(io::ErrorKind::NotFound, "the start value has no owner"))?;
     let ports = start.ports()?;
     let sample = Sample::standard().map_err(io::Error::other)?;
-    let records = MemoryRecords::new();
+    let records = MemoryRecords::with_rules(standard_rules().map_err(io::Error::other)?);
     sample
         .seed(&records, now())
         .await

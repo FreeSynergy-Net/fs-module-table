@@ -10,7 +10,7 @@
 - [ ] Kind names live in the namespace of their owner: the store (not this crate yet) prefixes or scopes the name by owner; N2 of the cut (a person's "Book" never merges with a later system kind).
 - [ ] Kit rows: the module kit plus the `fs-records` conformance suite plus rows for the refusals (system kind name, `extends` only `Object`, `check_record` per field).
 - [ ] Limits (fields per kind, records per page, text length) come from the settings profile of the module as data; none is in this crate.
-- [ ] The dimension registry for `measure` columns: the store is given `BasicRules::with_dimensions` from data (UN-2); without it a measure field with a dimension is refused.
+- [x] (14.12.2026) The dimension registry for `measure` columns: `catalog/dimensions.toml` (data: name, scale, rounding, allowed UCUM codes) is read through the UCUM unit table (`UcumTable`, fs-kernel-types feature `ucum`) into `BasicRules::with_dimensions` (`standard_rules()`); the sample kind "Books" has an optional `weight` (measure, mass) shown as a column and checked on add/edit (typed per-field refusal). Open: the shared catalog entry of the dimensions (UN-3, c3) replaces this module file; `Rounding` has no word parser in fs-kernel-types (the six words are listed in `dimensions.rs`; ask c3); the module crate alone is not given the registry (only the service builds it).
 - [ ] T2 (later): `kind.create`, `kind.field.add`, `kind.field.rename`, `table.view.save`; the kind `Table` (extends `CreativeWork`).
 - [x] (14.12.2026) Records (`fs_kernel_types_records`) + its suite (tag gate G1).
 - [ ] Additive typed issue list on `Refusal` (`Vec<RecordIssue>`) replaces `finding.rs` `field=code;` detail (tag gate G2; ask c3).

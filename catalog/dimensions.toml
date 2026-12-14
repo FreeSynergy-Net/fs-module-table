@@ -1,0 +1,11 @@
+# The dimensions of the module as data (CLAUDE.md 7a.10): the quantities a `measure` field may declare, their scale, the rounding of a
+# converted value and the UCUM units each one allows. The exact factors are NOT here: they come from the UCUM table through the unit adapter
+# (`UcumTable`, fs-kernel-types feature `ucum`). A new dimension or unit is a new entry, no code.
+# Interim: the shared catalog entry of the dimensions (UN-3, c3) replaces this file when it ships; the shape is the same.
+# `name` is the UCUM property; `rounding` is one of down, up, floor, ceiling, half-up, half-even.
+
+[[dimensions]]
+name = "mass"
+scale = "linear"
+rounding = "half-even"
+units = ["mg", "g", "kg", "t", "[oz_av]", "[lb_av]"]

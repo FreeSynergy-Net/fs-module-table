@@ -42,6 +42,8 @@ async fn the_sample_table_shows_ten_books_with_their_columns() {
         assert_eq!(field(first, "label"), "Pride and Prejudice");
         assert_eq!(field(first, "field.title"), "Pride and Prejudice");
         assert_eq!(field(first, "field.pages"), "432");
+        assert_eq!(field(first, "field.weight"), "450 ucum:g");
+        assert_eq!(field(&list.rows[4], "field.weight"), "");
         assert_eq!(first.1, ["table.record.edit", "table.record.delete"]);
         assert_eq!(first.3, "1");
         let kinds = page_with(s, ROWS, "kinds", "", 0).await.unwrap();
@@ -201,4 +203,81 @@ async fn a_bot_is_refused_at_the_door() {
             assert!(page_with(&c.client, ROWS, "Books", "", 0).await.is_err());
         })
         .await;
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn a_weight_is_a_measure_of_the_mass_dimension() {
+    connected!(s, {
+        let ok = invoke(
+            s,
+            "table.record.edit",
+            "Books/record-1",
+            &[
+                ("field", "weight"),
+                ("value", " 450  ucum:kg "),
+                ("kind", "Books"),
+            ],
+            "1",
+        )
+        .await;
+        assert!(!ok.failed, "{ok:?}");
+        let list = page_with(s, ROWS, "Books", "", 0).await.unwrap();
+        assert_eq!(field(&list.rows[0], "field.weight"), "450 ucum:kg");
+        // a length, a currency and a unit nobody knows are refused on the field, typed
+        for (value, code) in [
+            ("3 ucum:m", "quantity.wrong-dimension"),
+            ("3 iso4217:EUR", "quantity.wrong-dimension"),
+            ("3 ucum:nonesuch", "quantity.wrong-dimension"),
+        ] {
+            let bad = invoke(
+                s,
+                "table.record.edit",
+                "Books/record-1",
+                &[("field", "weight"), ("value", value), ("kind", "Books")],
+                "2",
+            )
+            .await;
+            assert_eq!(bad.kind, "form-source-invalid", "{value}");
+            let found = FieldFinding::read(&bad.detail);
+            assert_eq!(found.len(), 1, "{value}: {bad:?}");
+            assert_eq!(
+                (found[0].field(), found[0].code()),
+                ("weight", code),
+                "{value}"
+            );
+        }
+        // not even a measure
+        let bare = invoke(
+            s,
+            "table.record.edit",
+            "Books/record-1",
+            &[("field", "weight"), ("value", "heavy"), ("kind", "Books")],
+            "2",
+        )
+        .await;
+        assert_eq!(bare.kind, "form-source-invalid");
+        // add checks the weight too; clearing an optional weight is fine
+        let add = invoke(
+            s,
+            "table.record.add",
+            "",
+            &[
+                ("kind", "Books"),
+                ("value.title", "X"),
+                ("value.weight", "3 ucum:m"),
+            ],
+            "",
+        )
+        .await;
+        assert_eq!(add.kind, "form-source-invalid");
+        let clear = invoke(
+            s,
+            "table.record.edit",
+            "Books/record-1",
+            &[("field", "weight"), ("value", " "), ("kind", "Books")],
+            "2",
+        )
+        .await;
+        assert!(!clear.failed, "{clear:?}");
+    });
 }

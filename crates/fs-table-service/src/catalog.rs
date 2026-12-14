@@ -23,3 +23,8 @@ pub const SAMPLE: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/../../catalog/sample.toml"
 ));
+/// The dimensions a `measure` field may declare (scale, rounding, allowed UCUM units), as `catalog/dimensions.toml` has them.
+pub const DIMENSIONS: &str = include_str!(concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../catalog/dimensions.toml"
+));

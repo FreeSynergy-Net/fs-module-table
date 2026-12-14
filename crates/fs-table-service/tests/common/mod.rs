@@ -25,7 +25,7 @@ pub async fn serve(
     actor: impl ActorOfConnection + 'static,
 ) -> (std::path::PathBuf, oneshot::Sender<()>) {
     let sample = Sample::standard().unwrap();
-    let records = MemoryRecords::new();
+    let records = MemoryRecords::with_rules(fs_table_service::standard_rules().unwrap());
     sample
         .seed(&records, Utc::from_millis(1_000))
         .await

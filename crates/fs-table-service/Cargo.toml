@@ -27,7 +27,7 @@ fs-kernel-rights = { version = "0.6.0", registry = "freesynergy" }
 fs-kernel-service-shell = { version = "0.6.7", registry = "freesynergy" }
 # The owner is the person "me" of the module person, asked from its service and never made up.
 fs-person-service = { version = "0.7.0", registry = "freesynergy", default-features = false, features = ["client"] }
-fs-kernel-types = { version = "0.1.11", registry = "freesynergy" }
+fs-kernel-types = { version = "0.1.11", registry = "freesynergy", features = ["ucum"] }
 # The read standard `Records` (find/get/shape/groups/changes) and its conformance suite.
 fs-kernel-types-records = { version = "0.1.11", registry = "freesynergy" }
 capnp = "0.27"

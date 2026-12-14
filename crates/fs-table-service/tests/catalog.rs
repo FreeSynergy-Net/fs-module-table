@@ -104,7 +104,7 @@ fn the_arguments_a_command_takes_are_the_parameters_of_the_file() {
 }
 
 #[test]
-fn the_sample_is_books_with_ten_records_and_no_weight() {
+fn the_sample_is_books_with_ten_records_and_a_weight_column() {
     let sample = Sample::standard().unwrap();
     assert_eq!(sample.len(), 10);
     assert_eq!(sample.kinds().len(), 1);
@@ -114,7 +114,7 @@ fn the_sample_is_books_with_ten_records_and_no_weight() {
         .iter()
         .map(fs_table_module::FieldName::as_str)
         .collect();
-    assert_eq!(columns, ["title", "pages"]);
+    assert_eq!(columns, ["title", "pages", "weight"]);
 }
 
 #[test]
@@ -123,4 +123,22 @@ fn the_defaults_are_data_and_read() {
     assert_eq!(limits.page.of(0), 100);
     assert_eq!(limits.page.of(9_999), 500);
     assert!(limits.value.admits("short"));
+}
+
+#[test]
+fn the_dimensions_are_data_read_through_the_unit_table() {
+    use fs_kernel_types::{CheckedName as _, DimensionName, UcumTable};
+    let registry =
+        fs_table_service::read_dimensions(fs_table_service::DIMENSIONS, &UcumTable).unwrap();
+    let mass = registry
+        .get(&DimensionName::parse("mass").unwrap())
+        .unwrap();
+    assert!(mass.units().count() >= 2);
+    // a unit of another dimension in the data is refused at load, not later
+    let bad = "[[dimensions]]\nname = \"mass\"\nscale = \"linear\"\nrounding = \"half-even\"\nunits = [\"m\"]\n";
+    assert!(fs_table_service::read_dimensions(bad, &UcumTable).is_err());
+    let bad_word = bad
+        .replace("half-even", "sideways")
+        .replace("\"m\"", "\"g\"");
+    assert!(fs_table_service::read_dimensions(&bad_word, &UcumTable).is_err());
 }

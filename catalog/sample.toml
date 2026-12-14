@@ -1,5 +1,5 @@
 # Sample data of the module (the kind "Books" and ten records), shipped as DATA for the first slice; import format TOML.
-# A weight (`measure`, dimension mass) is left out: the dimension registry is not shipped yet (checklist: dimension registry).
+# The weight is a `measure` of the dimension mass (`catalog/dimensions.toml`); a record may leave it out.
 
 [[kinds]]
 name = "Books"
@@ -15,23 +15,32 @@ name = "pages"
 basic = "integer"
 required = false
 
+[[kinds.fields]]
+name = "weight"
+basic = "measure"
+dimension = "mass"
+required = false
+
 [[records]]
 kind = "Books"
 [records.values]
 title = "Pride and Prejudice"
 pages = "432"
+weight = "450 ucum:g"
 
 [[records]]
 kind = "Books"
 [records.values]
 title = "Moby-Dick"
 pages = "635"
+weight = "1.2 ucum:kg"
 
 [[records]]
 kind = "Books"
 [records.values]
 title = "Frankenstein"
 pages = "280"
+weight = "310 ucum:g"
 
 [[records]]
 kind = "Books"
@@ -56,6 +65,7 @@ kind = "Books"
 [records.values]
 title = "The Time Machine"
 pages = "118"
+weight = "180 ucum:g"
 
 [[records]]
 kind = "Books"

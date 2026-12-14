@@ -18,6 +18,7 @@ mod catalog;
 mod commands;
 mod compose;
 mod core;
+mod dimensions;
 mod errors;
 mod finding;
 mod forms;
@@ -33,9 +34,10 @@ mod table_records;
 mod table_shape;
 
 pub use access::{OwnerAccess, RecordAccess, RowRights};
-pub use catalog::{COMMANDS, DEFAULTS, FORMS, SAMPLE};
+pub use catalog::{COMMANDS, DEFAULTS, DIMENSIONS, FORMS, SAMPLE};
 pub use compose::{build, build_over};
 pub use core::TableCore;
+pub use dimensions::{DimensionProblem, read as read_dimensions, standard_rules};
 pub use finding::FieldFinding;
 pub use forms::{
     COMMAND_KIND_GET, COMMAND_KIND_LIST, COMMAND_RECORD_ADD, COMMAND_RECORD_DELETE,
