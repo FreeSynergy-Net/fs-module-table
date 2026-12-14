@@ -12,6 +12,7 @@
 #![deny(missing_docs)]
 #![warn(clippy::pedantic)]
 
+mod access;
 mod args;
 mod catalog;
 mod commands;
@@ -28,7 +29,10 @@ mod rows;
 mod sample;
 mod service;
 mod start;
+mod table_records;
+mod table_shape;
 
+pub use access::{OwnerAccess, RecordAccess, RowRights};
 pub use catalog::{COMMANDS, DEFAULTS, FORMS, SAMPLE};
 pub use compose::{build, build_over};
 pub use core::TableCore;
@@ -43,3 +47,4 @@ pub use limits::{Limits, PageSize, ValueLimit};
 pub use sample::{Sample, SampleProblem};
 pub use service::TableService;
 pub use start::TableModule;
+pub use table_records::TableRecords;

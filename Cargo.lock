@@ -741,6 +741,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-kernel-types-conformance"
+version = "0.1.11"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-types?rev=8f25e487b0a0b5b51759bdea99f6e4cbebe6a395#8f25e487b0a0b5b51759bdea99f6e4cbebe6a395"
+dependencies = [
+ "async-trait",
+ "fs-kernel-types",
+]
+
+[[package]]
+name = "fs-kernel-types-records"
+version = "0.1.11"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-types?rev=8f25e487b0a0b5b51759bdea99f6e4cbebe6a395#8f25e487b0a0b5b51759bdea99f6e4cbebe6a395"
+dependencies = [
+ "async-trait",
+ "fs-kernel-types",
+ "fs-kernel-types-conformance",
+]
+
+[[package]]
 name = "fs-lib-jscontact"
 version = "0.1.0"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
@@ -867,6 +886,8 @@ dependencies = [
  "fs-kernel-rights",
  "fs-kernel-service-shell",
  "fs-kernel-types",
+ "fs-kernel-types-conformance",
+ "fs-kernel-types-records",
  "fs-person-service",
  "fs-rpc",
  "fs-table-module",
@@ -2401,7 +2422,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.4",
  "once_cell",
  "rustix 1.1.6",
  "windows-sys 0.61.2",

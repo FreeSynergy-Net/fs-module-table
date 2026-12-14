@@ -17,6 +17,9 @@ rust-version = "1.89"
 # fs-kernel-types 0.1.11 on main (8f25e487): the type description with its record checks (fs-types describe), the base kinds, Revision and Measure; `fs-types` is its pointer crate.
 fs-kernel-types = { git = "https://github.com/FreeSynergy-Net/fs-kernel-types", rev = "8f25e487b0a0b5b51759bdea99f6e4cbebe6a395" }
 fs-types = { git = "https://github.com/FreeSynergy-Net/fs-kernel-types", rev = "8f25e487b0a0b5b51759bdea99f6e4cbebe6a395" }
+# The read standard `Records` and its suite (same head).
+fs-kernel-types-records = { git = "https://github.com/FreeSynergy-Net/fs-kernel-types", rev = "8f25e487b0a0b5b51759bdea99f6e4cbebe6a395" }
+fs-kernel-types-conformance = { git = "https://github.com/FreeSynergy-Net/fs-kernel-types", rev = "8f25e487b0a0b5b51759bdea99f6e4cbebe6a395" }
 # The crates of the interfaces and rpc heads (renamed R-2: fs-kernel-*; the old names are pointer crates of the same repos), one line per crate.
 fs-kernel-actor-kinds = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "25fb5d99984ad8445dc3899a5828a9ece6b12534" }
 fs-kernel-decision = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "25fb5d99984ad8445dc3899a5828a9ece6b12534" }

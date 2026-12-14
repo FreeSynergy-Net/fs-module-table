@@ -50,6 +50,14 @@ impl KindSet {
         self.all.is_empty()
     }
 
+    /// The kind of this name, if the module holds it.
+    #[must_use]
+    pub fn named(&self, text: &str) -> Option<&RecordKind> {
+        KindName::parse(text)
+            .ok()
+            .and_then(|name| self.all.get(&name))
+    }
+
     /// The kind a command names, as written.
     ///
     /// # Errors
