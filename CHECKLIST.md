@@ -20,3 +20,4 @@
 - [x] (2026-12-15) The `[patch]` block in the root `Cargo.toml` is gone: interfaces, rpc 0.7.0, person 0.7.0 and fs-kernel-types 0.1.13 come from the registry; rust-version 1.95; the code `dimension-unknown` is `quantity.dimension-unknown` in types 0.1.13 (problems.toml and texts follow).
 
 Prepared with the help of an AI assistant (Claude).
+- [ ] Registry: both crates are `publish = ["freesynergy"]`, but fs-crates has no allowed-sources line for fs-module-table (fs-table-module first, then fs-table-service); open a fs-crates PR with the lines, or set the service to `publish = false` (3d N1, 16.12.2026)
