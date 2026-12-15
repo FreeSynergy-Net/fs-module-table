@@ -17,7 +17,7 @@ name = "fs-table-service"
 path = "src/main.rs"
 
 [dependencies]
-fs-table-module = { path = "../fs-table-module", version = "0.0.1", registry = "freesynergy" }
+fs-table-module = { path = "../fs-table-module", version = "0.0.2", registry = "freesynergy" }
 # The contract of the module (renamed R-2: fs-interfaces -> fs-kernel-interfaces, fs-module -> fs-kernel-module).
 fs-kernel-interfaces = { version = "0.7.1", registry = "freesynergy" }
 fs-kernel-module = { version = "0.7.0", registry = "freesynergy" }

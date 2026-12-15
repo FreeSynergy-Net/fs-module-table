@@ -920,7 +920,7 @@ dependencies = [
 
 [[package]]
 name = "fs-table-module"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "async-trait",
  "fs-kernel-types",
@@ -929,7 +929,7 @@ dependencies = [
 
 [[package]]
 name = "fs-table-service"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "capnp",
  "capnp-rpc",
