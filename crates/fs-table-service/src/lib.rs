@@ -22,6 +22,7 @@ mod dimensions;
 mod errors;
 mod finding;
 mod forms;
+mod handlers;
 mod kinds;
 mod limits;
 mod pages;

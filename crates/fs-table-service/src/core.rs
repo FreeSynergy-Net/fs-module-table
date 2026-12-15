@@ -14,17 +14,17 @@ use fs_kernel_interfaces::module::{
     Applied, Blob, ChangeFeed, ChangePage, ChangesQuery, ClearedRevert, Context, Declaration,
     ModuleCore, ModuleRead, Page, PageQuery, Refusal, RightsRules, StepRef, kinds,
 };
-use fs_kernel_interfaces::object::Stamped;
+use fs_kernel_interfaces::object::{Handlers, Stamped};
 use fs_kernel_module::{CommandKind, declaration, read_commands};
 use fs_kernel_types::Utc;
 use fs_table_module::RecordPort;
 
 use crate::catalog::COMMANDS;
 use crate::forms::{
-    COMMAND_KIND_GET, COMMAND_KIND_LIST, COMMAND_RECORD_ADD, COMMAND_RECORD_DELETE,
-    COMMAND_RECORD_EDIT, COMMAND_RECORD_GET, COMMAND_RECORD_LIST, LEVEL, PROVIDER, Served, refuse,
-    served,
+    COMMAND_RECORD_DELETE, COMMAND_RECORD_EDIT, COMMAND_RECORD_GET, LEVEL, PROVIDER, Served,
+    refuse, served,
 };
+use crate::handlers::handlers;
 use crate::kinds::KindSet;
 use crate::limits::Limits;
 
@@ -35,6 +35,7 @@ pub struct TableCore<P> {
     pub(crate) limits: Limits,
     rules: Box<dyn RightsRules>,
     declared: Declaration,
+    commands: Handlers<Self>,
 }
 
 /// What `catalog/commands.json` declares.
@@ -50,6 +51,9 @@ fn declared() -> Declaration {
 
 impl<P: RecordPort + 'static> TableCore<P> {
     /// The module over `records` and `kinds` with these `limits`; `rules` say who may.
+    ///
+    /// # Panics
+    /// The embedded `commands.json` does not read, or two handlers share a key (a build error of this crate, never of the caller).
     #[must_use]
     pub fn new(records: P, kinds: KindSet, limits: Limits, rules: Box<dyn RightsRules>) -> Self {
         Self {
@@ -58,6 +62,7 @@ impl<P: RecordPort + 'static> TableCore<P> {
             limits,
             rules,
             declared: declared(),
+            commands: handlers().expect("the seven keys of the module are distinct"),
         }
     }
 }
@@ -113,20 +118,12 @@ impl<P: RecordPort + 'static> ModuleRead for TableCore<P> {
 
 impl<P: RecordPort + 'static> ModuleCore for TableCore<P> {
     async fn apply(&self, sent: &Stamped) -> Result<Applied, Refusal> {
-        let c = &sent.command().what;
-        match c.command.as_str() {
-            COMMAND_RECORD_LIST => self.record_list(c).await,
-            COMMAND_RECORD_GET => self.record_get(c).await,
-            COMMAND_RECORD_ADD => self.record_add(c, sent.at()).await,
-            COMMAND_RECORD_EDIT => self.record_edit(c, sent.at()).await,
-            COMMAND_RECORD_DELETE => self.record_delete(c, sent.at()).await,
-            COMMAND_KIND_LIST => self.kind_list(c),
-            COMMAND_KIND_GET => self.kind_get(c),
-            other => Err(refuse(
-                kinds::UNKNOWN_COMMAND,
-                format!("no command {other:?}"),
-            )),
-        }
+        let key = &sent.command().what.command;
+        let handler = self
+            .commands
+            .get(key)
+            .ok_or_else(|| refuse(kinds::UNKNOWN_COMMAND, format!("no command {key:?}")))?;
+        handler.run(self, sent).await
     }
 
     /// No command of this module can be taken back yet. The door gets no further than `command_of`, which names nothing.
