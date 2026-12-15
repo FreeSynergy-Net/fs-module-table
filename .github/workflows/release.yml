@@ -1,4 +1,4 @@
-# Release of the module `board` on a version tag (fs-tool-release caller, pinned): ONE arch RPM `fs-module-board` and ONE Windows MSI (kind module).
+# Release of the module `table` on a version tag (fs-tool-release caller, pinned): ONE arch RPM `fs-module-table` and ONE Windows MSI (kind module).
 name: release
 on:
   push: { tags: ["v*"] }
@@ -18,7 +18,7 @@ jobs:
       binaries: fs-table-service
       cargo-package: fs-table-service
       macos: false
-      # x86_64 MSI only. Not proven for this module before the first tag; a red Windows job does not hold back the RPM.
+      # x86_64 MSI only..
       windows-targets: "x86_64"
     secrets:
       GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
