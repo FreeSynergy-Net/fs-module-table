@@ -18,7 +18,7 @@ jobs:
       binaries: fs-table-service
       cargo-package: fs-table-service
       macos: false
-      # x86_64 MSI only..
+      # x86_64 MSI only.
       windows-targets: "x86_64"
     secrets:
       GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
