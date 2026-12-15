@@ -2,6 +2,12 @@
 
 Version = tag.
 
+## 0.0.3
+
+Working version, only lightly tested, may change.
+
+- Packaging fix: `metainfo.xml` (the AppStream addon file the module package needs); v0.0.2 produced no assets and is not used. No change of behaviour. Written with the help of Claude (Anthropic).
+
 ## 0.0.2
 
 Working version, only lightly tested, may change.
