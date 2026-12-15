@@ -6,7 +6,7 @@ codes = [
   "missing",
   "not-multiple",
   "quantity.wrong-dimension",
-  "dimension-unknown",
+  "quantity.dimension-unknown",
   "wrong-type",
   "nested-path",
   "read-only",

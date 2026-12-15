@@ -17,6 +17,6 @@
 - [ ] Additive typed issue list on `Refusal` (`Vec<RecordIssue>`) replaces `finding.rs` `field=code;` detail (tag gate G2; ask c3).
 - [ ] Switch `RecordPort` to the fs-objects v5 `fields` adapter when c3's fs_field step lands (advisor 3d: records are v5 objects rows, fs_field typed rows, WholeValue/PartValue, put with expect Revision).
 - [ ] `table.refusal.<problem>` texts: the entries are in `texts/` from the ONE table `catalog/problems.toml`, checked by `tests/problems.rs` against the codes of `RecordProblem`/`TypeProblem`/`ValueProblem`; open: show them on the cell from the refusal (needs the typed issue list above).
-- [ ] The `[patch]` block in the root `Cargo.toml` goes away when `fs-kernel-types` 0.1.12 is published.
+- [x] (2026-12-15) The `[patch]` block in the root `Cargo.toml` is gone: interfaces, rpc 0.7.0, person 0.7.0 and fs-kernel-types 0.1.13 come from the registry; rust-version 1.95; the code `dimension-unknown` is `quantity.dimension-unknown` in types 0.1.13 (problems.toml and texts follow).
 
 Prepared with the help of an AI assistant (Claude).

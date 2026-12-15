@@ -14,7 +14,7 @@ name = "fs_table_module"
 
 [dependencies]
 async-trait = "0.1"
-fs-kernel-types = { version = "0.1.11", registry = "freesynergy" }
+fs-kernel-types = { version = "0.1.13", registry = "freesynergy" }
 
 [lints.clippy]
 pedantic = { level = "warn", priority = -1 }
