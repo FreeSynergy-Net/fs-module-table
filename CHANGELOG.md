@@ -2,6 +2,12 @@
 
 Version = tag.
 
+## 0.0.4
+
+Working version, only lightly tested, may change.
+
+- Release callers use the tool sha d2a5b2da (signature purpose). No change of behaviour. Written with the help of Claude Sonnet 5.5 (Anthropic).
+
 ## 0.0.3
 
 Working version, only lightly tested, may change.
