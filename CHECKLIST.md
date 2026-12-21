@@ -21,3 +21,37 @@
 
 Prepared with the help of an AI assistant (Claude).
 - [ ] Registry: both crates are `publish = ["freesynergy"]`, but fs-crates has no allowed-sources line for fs-module-table (fs-table-module first, then fs-table-service); open a fs-crates PR with the lines, or set the service to `publish = false` (3d N1, 16.12.2026)
+- [ ] 21.12. Arithmetic: exact decimal or float evaluation, chosen and documented · Test rows: 0.1 plus 0.2, sum of ten times 0.1, rounding of 2.675 to two places (decision needed)
+- [ ] 21.12. Commands for kinds and records · list, get, paged record list, add, edit one field, delete; changing a field's type on a kind with records is refused with what would break
+- [ ] 21.12. CSV import adapter as first slice · Bounded CSV parser with delimiter sniffing; a CSV import visible in the table program first
+- [ ] 21.12. Development patch block in the workspace manifest · The development patch block goes away once the types library 0.1.12 is published
+- [ ] 21.12. Dimension registry for measure columns · The store gets the dimension registry from data; without it a measure field with a dimension is refused
+- [ ] 21.12. Feasibility check of run-time kinds · check that the object store can hold records of a kind known only at run time, and that the formula and CSV crates fit licence and version rules
+- [ ] 21.12. Formula text is the truth; computed values are a cache marked with the engine and version · Changed values are shown as changed, never silently replaced
+- [ ] 21.12. Kind names scoped to their owner · Kind names live in the namespace of their owner; the store prefixes or scopes the name so a person's "Book" never merges with a later system kind
+- [ ] 21.12. Kit rows for the module · Module kit, records conformance suite and refusal rows
+- [ ] 21.12. Limits as data · fields per kind, records per page and text length are data in the module's settings profile
+- [ ] 21.12. Measure column in the table · Add a measure column type
+- [ ] 21.12. Names taken for table traits · Names RecordKinds and Records are taken in other crates; the table module uses KindStore internally and RecordKind and Table as value types
+- [ ] 21.12. ODS and XLSX read adapters · Read only; we write open formats only
+- [ ] 21.12. Person kinds cannot take system names · a person's kind can never use a system kind's name or extend anything but object in the first slice
+- [ ] 21.12. Person-defined record kinds as objects · a person defines a kind with typed fields; stored as an object extending object only; records checked on every write by the released field checks
+- [ ] 21.12. README says slice T1-a · Out of date; checklist marks T1-b done
+- [ ] 21.12. Record checks stay in the record kind object · Required fields, choices and dimension checks live in the record kind object in the module, not in the store
+- [ ] 21.12. Record storage shape for person-defined kinds · Verdict: a record is one object row with its envelope, no own record table; a kind description is an object too; the table module's kinds are the second user of the generic base (decision needed)
+- [ ] 21.12. Records not served yet · table records say not served yet until the seam card for 0.7.1 lands
+- [ ] 21.12. Records query engine · Filter, sort, group, search, per-person rights, locks and hidden fields for the records conformance suite
+- [ ] 21.12. Records test suite (G1) · Test suite for the records of the table module
+- [ ] 21.12. Refusal texts from one problem table · Entries in texts from catalog/problems.toml, checked by a test; show them on the cell once the typed issue list exists
+- [ ] 21.12. Release workflow and packaging for the table module · Release workflow and packaging as a module (metainfo, rules file, catalog types file)
+- [ ] 21.12. Switch RecordPort to the fs-objects v5 fields adapter · Records become v5 object rows with typed fields and expected revision
+- [ ] 21.12. T2: kind create, field add and rename, view save · Also the kind Table extending CreativeWork
+- [ ] 21.12. Table charts and pivot · Charts through the plotters crate; pivot tables built over our own rows
+- [ ] 21.12. Table crate allowed-sources line and registry line card · a card in the table checklist, landed with the metainfo branch, allow lines for the table crates still open
+- [ ] 21.12. Table dev pin and tag order · Dev pin to a landed types commit; no table module tag before the types tag with the entries base and unit work
+- [ ] 21.12. Table file formats CSV, ODS and XLSX · Read and write (where the source gives the choice) these spreadsheet formats through adapters; the gap table says XLSX read only
+- [ ] 21.12. Table formulas through an existing engine · Spreadsheet formulas come later; the engine is an existing crate (gridcraft formula engine is the candidate) behind our own trait, never our own formula language
+- [ ] 21.12. Table module and table data program · A table kind extends collection with columns from the module sheet's field declarations; the table module is missing and the data program is docs only; formulas later via an existing engine as a primitive
+- [ ] 21.12. Table pin to the 0.7.0 interfaces and person registry versions · pin-070 commit waits for landing; later the patch for the person module is gone (started)
+- [ ] 21.12. Table store port over the object store on a verdict · Verdict on the table store shape: no CRUD trait, reads through the module contract and the read standard, writes as commands with expected revision, one internal store port (decision needed)
+- [ ] 21.12. Typed values for check_record and check_value · The two checks take bare strings; they should take typed values (found in the first table slice T1-a)
