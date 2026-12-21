@@ -55,3 +55,7 @@ Prepared with the help of an AI assistant (Claude).
 - [ ] 21.12. Table pin to the 0.7.0 interfaces and person registry versions · pin-070 commit waits for landing; later the patch for the person module is gone (started)
 - [ ] 21.12. Table store port over the object store on a verdict · Verdict on the table store shape: no CRUD trait, reads through the module contract and the read standard, writes as commands with expected revision, one internal store port (decision needed)
 - [ ] 21.12. Typed values for check_record and check_value · The two checks take bare strings; they should take typed values (found in the first table slice T1-a)
+- [ ] 21.12. Table module on the W3C tabular data model (CSVW) with typed columns · Decided yes; the Books sample (kind, record port, service, sample) is built on main; the rest follows after the calendar. (started)
+- [ ] 21.12. Default branch on GitHub is not main · GitHub names a work branch as default while pages read from main; make main the default.
+- [ ] 21.12. Table module window · The window part for the table module is still open.
+- [ ] 21.12. Table store port stays internal, in-memory adapter first · The record port stays internal with the in-memory adapter until the object-store adapter lands.
