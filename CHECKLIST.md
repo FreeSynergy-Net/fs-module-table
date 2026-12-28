@@ -64,3 +64,7 @@ Rule: a program or module with own Rust is replaced, not rebuilt (CLAUDE.md §4)
 - [ ] T-S4: the dimension registry of `measure` columns (`catalog/dimensions.toml`) becomes the shared catalog entry of dimensions (UN-3); until then the file stays as the data source; CSV/ODS import and export are format packages, not this module.
 - [ ] T-S5: rename of the repo to `fs-module-tables` with the crates of the old line gone; consumers (fs-data program description, fs-crates allowed-sources lines) switch in the same wave.
 - [ ] T-S6 (landing): delete `crates/`, `Cargo.toml`, `Cargo.lock`, the old command/forms/defaults/problems catalog files and the old texts in ONE commit with the sheet and the pins; the release workflow checks a data module (no Cargo.toml) like the clock module.
+- [ ] T-L1 (A4 row 11798, landing condition): `Table.recordKind` and every reference column point only at objects the principal may see; one that is not visible is refused like an absent id (kit row); a reference column needs a `target` kind field.
+- [ ] T-L2 (A4, landing condition): a column name never takes a host-added or reserved name (id, object, position, label ...); kit row.
+- [ ] T-c1 (A4 card): bounds for the `choices` and the labels of a column (count and length, from the settings profile as data).
+- [ ] T-c2 (A4 card): the run-time kind of T-S2 inherits `ai_access = "no"` and owner-only rights from `table-record` and can never widen them.
