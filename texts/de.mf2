@@ -78,3 +78,19 @@ table.refusal.email.too-long = Die Adresse ist zu lang
 table.refusal.phone.no-country-code = Der Nummer fehlt die Landesvorwahl
 table.refusal.phone.character = Die Nummer enthaelt ein nicht erlaubtes Zeichen
 table.refusal.phone.length = Die Nummer hat die falsche Laenge
+
+# Worte der Tabelle commands.toml (Modul `tables`); die Worte oben gehören zum alten Rust-Modul und gehen mit seinen Crates.
+tables.record-kind = Art
+tables.kind.label = Name der Art
+tables.kind.columns = Spalten
+tables.ask.delete-kind = Diese Art löschen? Sie kommt in den Papierkorb.
+tables.column = Spalte
+tables.column.name = Name
+tables.column.basic = Typ
+tables.column.dimension = Größe (bei einem Maß)
+tables.column.required = Pflicht
+tables.column.choices = Auswahl
+tables.table = Tabelle
+tables.table.label = Name der Tabelle
+tables.table.record-kind = Gezeigte Art
+tables.ask.delete-table = Diese Tabelle löschen? Sie kommt in den Papierkorb.

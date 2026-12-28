@@ -1,0 +1,66 @@
+# Source of the Tables module's catalog (`fs-blueprint commands`): the kinds a person defines and the tables that show them, as DATA on the object layer.
+# Replaces the Rust crates of this repo (fs-table-module, fs-table-service: record port, memory store, handlers, forms): the host serves the standard
+# record words of a kind, the types crate checks every value of a column by its basic type. No own protocol code. Design: ideas/CUT-table-data.md
+# (TD1-TD3, rev 2/3); cut of this slice: CHECKLIST.md T-S1.
+# NOT here yet (cards): the RECORDS of a person's kind (a kind that exists only at run time cannot be named in a static sheet: card T-S2, A1 question),
+# column order/width/sort/filter as a saved view profile (card T-S3), `Spreadsheet` (cells, formulas; later kind).
+module = "tables"
+contract = "tables"
+contract_version = "0.1.0"
+scope = "own-contract"
+form_source_level = 2
+provides = ["tables"]
+commands = []
+# The host that serves this sheet (becomes `Requires: fs-object-host >= 0.4` in the package).
+host = ">= 0.4"
+# A table and the kinds of its columns belong to their owner alone until the shared table (group rights) is cut.
+rights = "owner-only"
+
+# The kind a person defines ("Books": title text, pages integer). It extends `Object` only (no inherited rules or rights through a person's kind, TD1/§5);
+# its name lives in the namespace of its owner and never takes a system kind name (checked at the write by the host, kit row T-S1-r2).
+[[kinds]]
+kind = "record-kinds"
+ai_access = "no"
+object = "RecordKind"
+names = "label"
+label = "tables.record-kind"
+sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }]
+words = [
+  { word = "delete", human_only = true, expect = "required", ask = "tables.ask.delete-kind" },
+]
+field = [
+  { name = "label", basic = "text", required = true, label = "tables.kind.label" },
+  { name = "columns", basic = "reference", target = "TableColumn", multiple = true, owned = true, max_parts = 64, label = "tables.kind.columns" },
+]
+
+# One column of a person's kind: the field description in the same words as a `[[kinds.field]]` row (name, basic type, dimension of a measure, required, choices).
+[[kinds]]
+kind = "table-columns"
+ai_access = "no"
+object = "TableColumn"
+names = "name"
+label = "tables.column"
+sets = [{ "set" = "records", "version" = 1 }]
+field = [
+  { name = "name", basic = "text", required = true, label = "tables.column.name" },
+  { name = "basic", basic = "choice", choices = ["text", "multilineText", "integer", "whole", "flag", "date", "dateTime", "duration", "measure", "choice", "reference"], required = true, label = "tables.column.basic" },
+  { name = "dimension", basic = "text", label = "tables.column.dimension" },
+  { name = "required", basic = "flag", label = "tables.column.required" },
+  { name = "choices", basic = "text", multiple = true, label = "tables.column.choices" },
+]
+
+# The table: an authored, named, embeddable work over one record kind (TD2, decided rev 2). Several tables may show one kind.
+[[kinds]]
+kind = "tables"
+ai_access = "no"
+object = "Table"
+names = "label"
+label = "tables.table"
+sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }]
+words = [
+  { word = "delete", human_only = true, expect = "required", ask = "tables.ask.delete-table" },
+]
+field = [
+  { name = "label", basic = "text", required = true, label = "tables.table.label" },
+  { name = "recordKind", basic = "reference", target = "RecordKind", required = true, label = "tables.table.record-kind" },
+]
