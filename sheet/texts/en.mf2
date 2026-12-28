@@ -1,0 +1,16 @@
+# Words of the sheet commands.toml (module `tables`); the words above belong to the old Rust module and go with its crates.
+tables.record-kind = Kind
+tables.kind.label = Name of the kind
+tables.kind.columns = Columns
+tables.ask.delete-kind = Delete this kind? It goes to the trash.
+tables.column.name = Name
+tables.column.basic = Type
+tables.column.dimension = Dimension (for a measure)
+tables.column.required = Required
+tables.column.choices = Choices
+tables.table = Table
+tables.table.label = Name of the table
+tables.table.record-kind = Kind shown
+tables.ask.delete-table = Delete this table? It goes to the trash.
+tables.record = Record
+tables.record.label = Name of the record

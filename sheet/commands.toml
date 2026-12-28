@@ -1,7 +1,7 @@
 # Source of the Tables module's catalog (`fs-blueprint commands`): the kinds a person defines and the tables that show them, as DATA on the object layer.
 # Replaces the Rust crates of this repo (fs-table-module, fs-table-service: record port, memory store, handlers, forms): the host serves the standard
 # record words of a kind, the types crate checks every value of a column by its basic type. No own protocol code. Design: ideas/CUT-table-data.md
-# (TD1-TD3, rev 2/3); cut of this slice: CHECKLIST.md T-S1.
+# (TD1-TD3, rev 2/3); cut of this slice: CHECKLIST.md T-S1. Lives in sheet/ while the old crates stay; the landing moves it to the root (card T-S6).
 # NOT here yet (cards): the RECORDS of a person's kind (a kind that exists only at run time cannot be named in a static sheet: card T-S2, A1 question),
 # column order/width/sort/filter as a saved view profile (card T-S3), `Spreadsheet` (cells, formulas; later kind).
 format = "fsp/1"
