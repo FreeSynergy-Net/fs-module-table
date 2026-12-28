@@ -4,7 +4,7 @@ Version = tag.
 
 ## Unreleased
 
-- Slice T-S1 of the rewrite to a sheet: `commands.toml` (kinds `record-kinds` with the part `columns`, `tables`, module name `tables`) and its texts; the Rust crates stay until the landing (cards T-S2..T-S6 in CHECKLIST.md). Written with the help of Claude Sonnet 5.5 (Anthropic).
+- Slice T-S1 of the rewrite to a sheet: `commands.toml` (kinds `record-kind` with the part `columns`, `table`, `table-record`; module name `tables`) and its texts; the Rust crates stay until the landing (cards T-S2..T-S6 in CHECKLIST.md). Written with the help of Claude Sonnet 5.5 (Anthropic).
 
 ## 0.0.4
 

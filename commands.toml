@@ -22,7 +22,7 @@ rights = "owner-only"
 # `columns` is a PART of the kind (a table inside its kind, the host adds id, object and position; the position is the order of the columns): the field
 # description in the same words as a `[[kinds]] field` row (name, basic type, dimension of a measure, required, choices).
 [[kinds]]
-kind = "record-kinds"
+kind = "record-kind"
 ai_access = "no"
 object = "RecordKind"
 names = "label"
@@ -45,7 +45,7 @@ part = [
 
 # The table: an authored, named, embeddable work over one record kind (TD2, decided rev 2). Several tables may show one kind.
 [[kinds]]
-kind = "tables"
+kind = "table"
 ai_access = "no"
 object = "Table"
 names = "label"
@@ -57,4 +57,18 @@ words = [
 field = [
   { name = "label", basic = "text", required = true, label = "tables.table.label" },
   { name = "recordKind", basic = "reference", target = "RecordKind", required = true, label = "tables.table.record-kind" },
+]
+
+# The base kind of every record of a person's kind (ruling A2 28.12.: option c by the mechanism of a). A RecordKind object IS the data sheet of a kind that
+# extends `table-record` (its columns are the fields, typed by their basics); the host registers that kind at run time from the object, owner-scoped and checked
+# like any sheet, no code here. The base only says what every table record has: a short name to show in a list.
+[[kinds]]
+kind = "table-record"
+ai_access = "no"
+object = "TableRecord"
+names = "label"
+label = "tables.record"
+sets = [{ "set" = "records", version = 1 }, { "set" = "records.trash", version = 1 }]
+field = [
+  { name = "label", basic = "text", label = "tables.record.label" },
 ]

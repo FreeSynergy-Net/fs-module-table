@@ -93,3 +93,5 @@ tables.table = Table
 tables.table.label = Name of the table
 tables.table.record-kind = Kind shown
 tables.ask.delete-table = Delete this table? It goes to the trash.
+tables.record = Record
+tables.record.label = Name of the record

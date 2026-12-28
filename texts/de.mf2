@@ -93,3 +93,5 @@ tables.table = Tabelle
 tables.table.label = Name der Tabelle
 tables.table.record-kind = Gezeigte Art
 tables.ask.delete-table = Diese Tabelle löschen? Sie kommt in den Papierkorb.
+tables.record = Eintrag
+tables.record.label = Name des Eintrags
