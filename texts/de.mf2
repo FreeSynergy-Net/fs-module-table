@@ -84,7 +84,6 @@ tables.record-kind = Art
 tables.kind.label = Name der Art
 tables.kind.columns = Spalten
 tables.ask.delete-kind = Diese Art löschen? Sie kommt in den Papierkorb.
-tables.column = Spalte
 tables.column.name = Name
 tables.column.basic = Typ
 tables.column.dimension = Größe (bei einem Maß)
