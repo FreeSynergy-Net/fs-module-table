@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- (AI help, Claude Sonnet 5.5) The registry index is the sparse index of the Repository (R5): `.cargo/config.toml` and the lock sources name it (made with `fs-ci pin-deps`, versions untouched); no code change.
+
 ## 0.0.4
 
 Working version, only lightly tested, may change.
